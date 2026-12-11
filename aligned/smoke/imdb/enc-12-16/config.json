@@ -1,0 +1,17 @@
+{
+  "method": "enc",
+  "layers": 12,
+  "samples": 16,
+  "seed": 100,
+  "dataset": "imdb",
+  "output": "aligned/smoke/imdb",
+  "smoke": true,
+  "epochs": 1,
+  "batch": 16,
+  "patience": 10,
+  "learning_rate": 5e-05,
+  "weight_decay": 0.0,
+  "selection_metric": "validation_loss",
+  "scheduler": "linear",
+  "precision": "float32"
+}

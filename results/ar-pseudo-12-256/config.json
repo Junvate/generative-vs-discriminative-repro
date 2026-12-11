@@ -1,0 +1,11 @@
+{
+  "method": "ar-pseudo",
+  "layers": 12,
+  "samples": 256,
+  "seed": 100,
+  "epochs": 30,
+  "patience": 10,
+  "batch": 8,
+  "output": "results",
+  "smoke": false
+}

@@ -1,0 +1,18 @@
+{
+  "method": "enc",
+  "layers": 12,
+  "samples": 1024,
+  "seed": 100,
+  "dataset": "rt",
+  "output": "aligned/enc_lr_review/lr1e-5/rt",
+  "candidate_lr": 1e-05,
+  "smoke": false,
+  "epochs": 200,
+  "batch": 16,
+  "patience": 10,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.0,
+  "selection_metric": "validation_loss",
+  "scheduler": "linear",
+  "precision": "float32"
+}

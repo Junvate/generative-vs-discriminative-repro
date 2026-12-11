@@ -1,0 +1,13 @@
+enc L12 N256 epoch=1 val_f1=0.33499
+enc L12 N256 epoch=2 val_f1=0.48257
+enc L12 N256 epoch=3 val_f1=0.39102
+enc L12 N256 epoch=4 val_f1=0.33333
+enc L12 N256 epoch=5 val_f1=0.33333
+enc L12 N256 epoch=6 val_f1=0.33499
+enc L12 N256 epoch=7 val_f1=0.41040
+enc L12 N256 epoch=8 val_f1=0.39071
+enc L12 N256 epoch=9 val_f1=0.52791
+enc L12 N256 epoch=10 val_f1=0.54863
+enc L12 N256 epoch=11 val_f1=0.53782
+enc L12 N256 epoch=12 val_f1=0.51392
+{"dataset": "rt", "method": "enc", "layers": 12, "samples": 256, "seed": 100, "best_epoch": 2, "validation_weighted_f1": 0.48257007234326016, "test_weighted_f1": 0.48614886035396326, "train_seconds": 25.54210060182959, "peak_allocated_mib": 2132.9765625, "validation_confusion": [[147, 386], [135, 398]], "test_confusion": [[153, 380], [140, 393]], "learning_rate": 1e-05}

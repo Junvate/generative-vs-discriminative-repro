@@ -1,0 +1,11 @@
+{
+  "method": "ar",
+  "layers": 6,
+  "samples": 16,
+  "seed": 100,
+  "epochs": 1,
+  "patience": 10,
+  "batch": 8,
+  "output": "smoke",
+  "smoke": true
+}

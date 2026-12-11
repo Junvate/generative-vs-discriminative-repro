@@ -1,0 +1,8 @@
+{
+  "dataset": "imdb",
+  "method": "ar",
+  "draw_seed": 24561,
+  "validation_weighted_f1": 0.607581854584956,
+  "test_weighted_f1": 0.6074367791095758,
+  "best_epoch": 5
+}

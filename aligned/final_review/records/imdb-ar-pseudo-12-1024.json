@@ -1,0 +1,36 @@
+{
+  "dataset": "imdb",
+  "method": "ar-pseudo",
+  "layers": 12,
+  "samples": 1024,
+  "seed": 100,
+  "best_epoch": 132,
+  "validation_weighted_f1": 0.6343063824339031,
+  "test_weighted_f1": 0.6207571253085999,
+  "train_seconds": 12000.795928569976,
+  "peak_allocated_mib": 8052.63037109375,
+  "source": "aligned/results/imdb/ar-pseudo-12-1024",
+  "lr": 1e-05,
+  "epochs_run": 232,
+  "validation_confusion": [
+    [
+      773,
+      477
+    ],
+    [
+      437,
+      813
+    ]
+  ],
+  "test_confusion": [
+    [
+      7986,
+      4514
+    ],
+    [
+      4964,
+      7536
+    ]
+  ],
+  "original_test_f1": 0.6207571253085999
+}

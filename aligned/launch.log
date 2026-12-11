@@ -1,0 +1,10 @@
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8)
+assets/bert-base-uncased/config.json: OK
+assets/bert-base-uncased/tokenizer.json: OK
+assets/gpt2/config.json: OK
+assets/gpt2/tokenizer.json: OK
+assets/rt/test.parquet: OK
+assets/rt/train.parquet: OK
+assets/rt/validation.parquet: OK
+assets/imdb/test.parquet: OK
+assets/imdb/train.parquet: OK

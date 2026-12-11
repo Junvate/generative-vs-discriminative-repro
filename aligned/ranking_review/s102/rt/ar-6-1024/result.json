@@ -1,0 +1,12 @@
+{
+  "dataset": "rt",
+  "method": "ar",
+  "layers": 6,
+  "samples": 1024,
+  "seed": 102,
+  "best_epoch": 45,
+  "validation_weighted_f1": 0.5721106447705698,
+  "test_weighted_f1": 0.5352018511944767,
+  "train_seconds": 1001.4854401932098,
+  "peak_allocated_mib": 1252.494140625
+}

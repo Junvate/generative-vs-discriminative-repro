@@ -1,0 +1,17 @@
+{
+  "method": "ar-pseudo",
+  "layers": 6,
+  "samples": 1024,
+  "seed": 102,
+  "dataset": "rt",
+  "output": "aligned/ranking_review/s102/rt",
+  "smoke": false,
+  "epochs": 500,
+  "batch": 8,
+  "patience": 100,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "selection_metric": "validation_weighted_f1",
+  "scheduler": "constant",
+  "precision": "float32"
+}

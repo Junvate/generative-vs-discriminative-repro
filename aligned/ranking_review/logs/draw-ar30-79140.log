@@ -1,0 +1,32 @@
+You're using a GPT2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`.
+ar L12 N256 epoch=1 val_f1=0.33333
+ar L12 N256 epoch=2 val_f1=0.38138
+ar L12 N256 epoch=3 val_f1=0.58035
+ar L12 N256 epoch=4 val_f1=0.57488
+ar L12 N256 epoch=5 val_f1=0.57601
+ar L12 N256 epoch=6 val_f1=0.60250
+ar L12 N256 epoch=7 val_f1=0.59101
+ar L12 N256 epoch=8 val_f1=0.56591
+ar L12 N256 epoch=9 val_f1=0.59164
+ar L12 N256 epoch=10 val_f1=0.59434
+ar L12 N256 epoch=11 val_f1=0.58818
+ar L12 N256 epoch=12 val_f1=0.59778
+ar L12 N256 epoch=13 val_f1=0.53312
+ar L12 N256 epoch=14 val_f1=0.48392
+ar L12 N256 epoch=15 val_f1=0.50489
+ar L12 N256 epoch=16 val_f1=0.49428
+ar L12 N256 epoch=17 val_f1=0.50810
+ar L12 N256 epoch=18 val_f1=0.53868
+ar L12 N256 epoch=19 val_f1=0.58996
+ar L12 N256 epoch=20 val_f1=0.57034
+ar L12 N256 epoch=21 val_f1=0.50547
+ar L12 N256 epoch=22 val_f1=0.57128
+ar L12 N256 epoch=23 val_f1=0.52455
+ar L12 N256 epoch=24 val_f1=0.58798
+ar L12 N256 epoch=25 val_f1=0.51940
+ar L12 N256 epoch=26 val_f1=0.43959
+ar L12 N256 epoch=27 val_f1=0.54966
+ar L12 N256 epoch=28 val_f1=0.54803
+ar L12 N256 epoch=29 val_f1=0.57206
+ar L12 N256 epoch=30 val_f1=0.51457

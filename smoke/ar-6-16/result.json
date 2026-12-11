@@ -1,0 +1,11 @@
+{
+  "method": "ar",
+  "layers": 6,
+  "samples": 16,
+  "seed": 100,
+  "best_epoch": 1,
+  "validation_weighted_f1": 0.37083516505419867,
+  "test_weighted_f1": null,
+  "train_seconds": 2.5174183696508408,
+  "peak_allocated_mib": 1061.54443359375
+}

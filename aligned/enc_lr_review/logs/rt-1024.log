@@ -1,0 +1,16 @@
+enc L12 N1024 epoch=1 val_f1=0.33333
+enc L12 N1024 epoch=2 val_f1=0.33333
+enc L12 N1024 epoch=3 val_f1=0.36104
+enc L12 N1024 epoch=4 val_f1=0.33333
+enc L12 N1024 epoch=5 val_f1=0.58114
+enc L12 N1024 epoch=6 val_f1=0.61031
+enc L12 N1024 epoch=7 val_f1=0.62075
+enc L12 N1024 epoch=8 val_f1=0.56640
+enc L12 N1024 epoch=9 val_f1=0.62751
+enc L12 N1024 epoch=10 val_f1=0.58533
+enc L12 N1024 epoch=11 val_f1=0.63311
+enc L12 N1024 epoch=12 val_f1=0.55138
+enc L12 N1024 epoch=13 val_f1=0.54201
+enc L12 N1024 epoch=14 val_f1=0.61642
+enc L12 N1024 epoch=15 val_f1=0.64692
+{"dataset": "rt", "method": "enc", "layers": 12, "samples": 1024, "seed": 100, "best_epoch": 5, "validation_weighted_f1": 0.5811357989885997, "test_weighted_f1": 0.5637682386475884, "train_seconds": 86.2076230449602, "peak_allocated_mib": 2142.7421875, "validation_confusion": [[292, 241], [205, 328]], "test_confusion": [[276, 257], [207, 326]], "learning_rate": 1e-05}

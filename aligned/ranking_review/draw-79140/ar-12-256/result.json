@@ -1,0 +1,12 @@
+{
+  "dataset": "imdb",
+  "method": "ar",
+  "layers": 12,
+  "samples": 256,
+  "seed": 100,
+  "best_epoch": 6,
+  "validation_weighted_f1": 0.6024971982657509,
+  "test_weighted_f1": null,
+  "train_seconds": 2439.703002394177,
+  "peak_allocated_mib": 7971.6865234375
+}

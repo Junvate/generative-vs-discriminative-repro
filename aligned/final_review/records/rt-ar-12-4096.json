@@ -1,0 +1,36 @@
+{
+  "dataset": "rt",
+  "method": "ar",
+  "layers": 12,
+  "samples": 4096,
+  "seed": 100,
+  "best_epoch": 6,
+  "validation_weighted_f1": 0.6337286134653676,
+  "test_weighted_f1": 0.6279863270154532,
+  "train_seconds": 3951.7251096549444,
+  "peak_allocated_mib": 2701.5322265625,
+  "source": "aligned/results/rt/ar-12-4096",
+  "lr": 1e-05,
+  "epochs_run": 106,
+  "validation_confusion": [
+    [
+      356,
+      177
+    ],
+    [
+      213,
+      320
+    ]
+  ],
+  "test_confusion": [
+    [
+      369,
+      164
+    ],
+    [
+      231,
+      302
+    ]
+  ],
+  "original_test_f1": 0.6279863270154532
+}

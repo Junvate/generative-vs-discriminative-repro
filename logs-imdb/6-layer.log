@@ -1,0 +1,33 @@
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 6000 examples [00:00, 51501.87 examples/s]Generating train split: 16000 examples [00:00, 75515.91 examples/s]Generating train split: 25000 examples [00:00, 79460.81 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 6000 examples [00:00, 55227.94 examples/s]Generating test split: 16000 examples [00:00, 77672.26 examples/s]Generating test split: 25000 examples [00:00, 82324.03 examples/s]
+enc L6 N256 epoch=1 val_f1=0.33333
+enc L6 N256 epoch=2 val_f1=0.33333
+enc L6 N256 epoch=3 val_f1=0.33333
+enc L6 N256 epoch=4 val_f1=0.33333
+enc L6 N256 epoch=5 val_f1=0.33333
+enc L6 N256 epoch=6 val_f1=0.33333
+enc L6 N256 epoch=7 val_f1=0.33333
+enc L6 N256 epoch=8 val_f1=0.34022
+enc L6 N256 epoch=9 val_f1=0.45807
+enc L6 N256 epoch=10 val_f1=0.69317
+enc L6 N256 epoch=11 val_f1=0.70450
+enc L6 N256 epoch=12 val_f1=0.73133
+enc L6 N256 epoch=13 val_f1=0.72878
+enc L6 N256 epoch=14 val_f1=0.74565
+enc L6 N256 epoch=15 val_f1=0.74035
+enc L6 N256 epoch=16 val_f1=0.74263
+enc L6 N256 epoch=17 val_f1=0.74246
+enc L6 N256 epoch=18 val_f1=0.74207
+enc L6 N256 epoch=19 val_f1=0.74352
+enc L6 N256 epoch=20 val_f1=0.73991
+enc L6 N256 epoch=21 val_f1=0.74103
+enc L6 N256 epoch=22 val_f1=0.74147
+enc L6 N256 epoch=23 val_f1=0.74035
+enc L6 N256 epoch=24 val_f1=0.74161
+You're using a GPT2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`.
+ar L6 N256 epoch=1 val_f1=0.33563
+ar L6 N256 epoch=2 val_f1=0.34087
+ar L6 N256 epoch=3 val_f1=0.46496
+ar L6 N256 epoch=4 val_f1=0.50482
+ar L6 N256 epoch=5 val_f1=0.51227

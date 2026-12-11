@@ -1,0 +1,37 @@
+{
+  "dataset": "rt",
+  "method": "enc",
+  "layers": 6,
+  "samples": 1024,
+  "seed": 100,
+  "best_epoch": 11,
+  "validation_weighted_f1": 0.626636394036996,
+  "test_weighted_f1": 0.6293825271909665,
+  "train_seconds": 65.01285630371422,
+  "peak_allocated_mib": 643.7666015625,
+  "validation_confusion": [
+    [
+      332,
+      201
+    ],
+    [
+      197,
+      336
+    ]
+  ],
+  "test_confusion": [
+    [
+      328,
+      205
+    ],
+    [
+      190,
+      343
+    ]
+  ],
+  "learning_rate": 1e-05,
+  "source": "aligned/enc6_review/lr1e-5/rt/enc-6-1024",
+  "lr": 1e-05,
+  "epochs_run": 21,
+  "original_test_f1": 0.3333333333333333
+}

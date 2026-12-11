@@ -1,0 +1,13 @@
+enc L12 N4096 epoch=1 val_f1=0.33333
+enc L12 N4096 epoch=2 val_f1=0.33333
+enc L12 N4096 epoch=3 val_f1=0.33333
+enc L12 N4096 epoch=4 val_f1=0.33333
+enc L12 N4096 epoch=5 val_f1=0.33333
+enc L12 N4096 epoch=6 val_f1=0.33333
+enc L12 N4096 epoch=7 val_f1=0.33333
+enc L12 N4096 epoch=8 val_f1=0.33333
+enc L12 N4096 epoch=9 val_f1=0.33333
+enc L12 N4096 epoch=10 val_f1=0.33333
+enc L12 N4096 epoch=11 val_f1=0.33333
+enc L12 N4096 epoch=12 val_f1=0.33333
+enc L12 N4096 epoch=13 val_f1=0.33333

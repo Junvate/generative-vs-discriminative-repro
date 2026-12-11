@@ -1,0 +1,1 @@
+{'dataset': 'imdb', 'method': 'enc', 'draw_seed': 24561, 'validation_weighted_f1': 0.6315417432259383, 'test_weighted_f1': 0.6276152227899109, 'best_epoch': 16}

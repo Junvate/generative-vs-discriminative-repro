@@ -1,0 +1,11 @@
+{
+  "method": "ar-pseudo",
+  "layers": 6,
+  "samples": 1024,
+  "seed": 100,
+  "best_epoch": 9,
+  "validation_weighted_f1": 0.49222020781397036,
+  "test_weighted_f1": 0.5155738535963617,
+  "train_seconds": 97.90170643106103,
+  "peak_allocated_mib": 877.68017578125
+}

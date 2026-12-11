@@ -1,0 +1,4 @@
+{"dataset": "rt", "samples": 256, "split": "validation", "predicted": {"1": 1066}, "confusion": [[0, 533], [0, 533]], "f1": 0.3333333333333333, "auc": 0.5590783170062903, "margin_min": 0.01008763536810875, "margin_max": 0.030836081132292747}
+{"dataset": "rt", "samples": 256, "split": "test", "predicted": {"1": 1066}, "confusion": [[0, 533], [0, 533]], "f1": 0.3333333333333333, "auc": 0.5632372249541517, "margin_min": 0.010807112790644169, "margin_max": 0.03344925493001938}
+{"dataset": "imdb", "samples": 256, "split": "validation", "predicted": {"0": 2500}, "confusion": [[1250, 0], [1250, 0]], "f1": 0.3333333333333333, "auc": 0.64268384, "margin_min": -0.027059758082032204, "margin_max": -0.02270040474832058}
+{"dataset": "imdb", "samples": 256, "split": "test", "predicted": {"0": 25000}, "confusion": [[12500, 0], [12500, 0]], "f1": 0.33333333333333326, "auc": 0.6451133983999999, "margin_min": -0.025905290618538857, "margin_max": -0.022757530212402344}

@@ -1,0 +1,11 @@
+{
+  "method": "enc",
+  "layers": 6,
+  "samples": 256,
+  "seed": 100,
+  "best_epoch": 9,
+  "validation_weighted_f1": 0.5965078448494409,
+  "test_weighted_f1": 0.5981808189837388,
+  "train_seconds": 44.808957622852176,
+  "peak_allocated_mib": 586.85888671875
+}

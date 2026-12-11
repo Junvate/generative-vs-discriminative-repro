@@ -1,0 +1,17 @@
+enc L12 N4096 epoch=1 val_f1=0.33333
+enc L12 N4096 epoch=2 val_f1=0.60869
+enc L12 N4096 epoch=3 val_f1=0.68571
+enc L12 N4096 epoch=4 val_f1=0.78697
+enc L12 N4096 epoch=5 val_f1=0.81224
+enc L12 N4096 epoch=6 val_f1=0.83268
+enc L12 N4096 epoch=7 val_f1=0.83979
+enc L12 N4096 epoch=8 val_f1=0.72452
+enc L12 N4096 epoch=9 val_f1=0.80925
+enc L12 N4096 epoch=10 val_f1=0.84680
+enc L12 N4096 epoch=11 val_f1=0.84838
+enc L12 N4096 epoch=12 val_f1=0.82902
+enc L12 N4096 epoch=13 val_f1=0.71017
+enc L12 N4096 epoch=14 val_f1=0.83717
+enc L12 N4096 epoch=15 val_f1=0.83309
+enc L12 N4096 epoch=16 val_f1=0.83736
+{"dataset": "imdb", "method": "enc", "layers": 12, "samples": 4096, "seed": 100, "best_epoch": 6, "validation_weighted_f1": 0.832676207165109, "test_weighted_f1": 0.8324935323615996, "train_seconds": 1601.232632577885, "peak_allocated_mib": 6423.78564453125, "validation_confusion": [[1007, 243], [175, 1075]], "test_confusion": [[10158, 2342], [1844, 10656]], "learning_rate": 1e-05}

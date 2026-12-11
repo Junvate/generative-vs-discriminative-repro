@@ -1,0 +1,36 @@
+{
+  "dataset": "imdb",
+  "method": "enc",
+  "layers": 6,
+  "samples": 256,
+  "seed": 100,
+  "best_epoch": 13,
+  "validation_weighted_f1": 0.5986166303090473,
+  "test_weighted_f1": 0.5980736833290993,
+  "train_seconds": 165.85412368830293,
+  "peak_allocated_mib": 2367.5751953125,
+  "source": "aligned/results/imdb/enc-6-256",
+  "lr": 5e-05,
+  "epochs_run": 23,
+  "validation_confusion": [
+    [
+      480,
+      770
+    ],
+    [
+      177,
+      1073
+    ]
+  ],
+  "test_confusion": [
+    [
+      4752,
+      7748
+    ],
+    [
+      1715,
+      10785
+    ]
+  ],
+  "original_test_f1": 0.5980736833290993
+}

@@ -12,7 +12,7 @@ from transformers import get_linear_schedule_with_warmup
 
 from model import (Corpus, backbone, classifier, evaluate, fingerprint, loss_for,
                    masked_model, transfer)
-from protocol import BATCH, group_path, ids_for, read, save, sha, table
+from protocol import BATCH, check_ids, group_path, read, sample_ids, save, sha, table
 
 
 def weights(path, state):
@@ -207,20 +207,23 @@ def main():
     if device == "cuda" and torch.cuda.device_count() != 1:
         raise ValueError("Expose exactly one GPU per worker")
     torch.set_float32_matmul_precision("highest")
-    data = Corpus(args.assets, cfg["smoke"], test=args.stage == "test")
+    data = Corpus(args.assets, cfg["smoke"], test=args.stage == "test", layers=cfg["layers"])
     seed, n = args.seed, args.samples
     base = group_path(args.out, seed, n)
     base.mkdir(exist_ok=True, parents=True)
-    ids = ids_for(n)
-    if (base / "train_ids.json").exists() and read(base / "train_ids.json") != ids:
-        raise ValueError("Inconsistent sample IDs")
+    ids_file = base / "train_ids.json"
     if args.stage == "test":
+        check_ids(cfg, seed, n, read(ids_file))
         for job in cfg["jobs"]:
             evaluate_test(data, job, base / job["name"], seed, device)
         return
+    ids = sample_ids([data.train[i][1] for i in range(len(data.train))], seed, n)
+    check_ids(cfg, seed, n, ids)
+    if ids_file.exists() and read(ids_file) != ids:
+        raise ValueError("Inconsistent sample IDs")
     if len(ids) != n or sum(data.train[i][1] for i in ids) != n//2:
         raise ValueError("Expected a balanced subset")
-    save(base / "train_ids.json", ids)
+    save(ids_file, ids)
     pre = None
     for job in cfg["jobs"]:
         gc.collect()

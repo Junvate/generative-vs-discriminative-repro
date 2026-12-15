@@ -1,7 +1,8 @@
-"""Shared, offline RT-6 experiment design. Planning and reporting need only Python."""
+"""Rotten Tomatoes, paired data and training seeds. Planning and reporting need only Python."""
 import csv
 import hashlib
 import json
+import random
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -44,14 +45,59 @@ def sha(path):
     return h.hexdigest()
 
 
-def ids_for(n):
+def id_hash(ids):
+    return hashlib.sha256(json.dumps(ids).encode()).hexdigest()
+
+
+def reference_ids(n):
     size = 256 if n == 32 else n
     path = ROOT / f"aligned/enc6_review/lr1e-5/rt/enc-6-{size}/train_ids.json"
     ids = read(path)
-    digest = hashlib.sha256(json.dumps(ids).encode()).hexdigest()
+    digest = id_hash(ids)
     if digest != ID_SHA[size] or len(ids) != len(set(ids)) or len(ids) != size:
         raise ValueError(f"Training IDs do not match the seed-100 reference: {path}")
     return ids[:n]
+
+
+def sample_ids(labels, seed, n):
+    """Same label order, one RNG and interleaving as aligned/train.py (RT)."""
+    rng = random.Random(seed)
+    buckets = [[i for i, y in enumerate(labels) if y == k] for k in (0, 1)]
+    if n <= 0 or n % 2 or min(map(len, buckets)) < n // 2:
+        raise ValueError("A balanced subset of this size is unavailable")
+    for bucket in buckets:
+        rng.shuffle(bucket)
+    return [i for pair in zip(*buckets) for i in pair][:n]
+
+
+def sample_manifest(assets, cfg):
+    import pyarrow.parquet as pq
+    labels = pq.read_table(assets / "rt/train.parquet", columns=["label"])["label"].to_pylist()
+    if len(labels) != 8530 or labels.count(1) != 4265 or labels.count(0) != 4265:
+        raise ValueError("Unexpected Rotten Tomatoes labels")
+    hashes = {}
+    for seed in sorted(set(cfg["seeds"]) | {100}):
+        ids = sample_ids(labels, seed, max(SIZES))
+        if seed == 100 and any(ids[:n] != reference_ids(n) for n in SIZES):
+            raise ValueError("Seed 100 does not reproduce the original training IDs")
+        if seed in cfg["seeds"]:
+            hashes[str(seed)] = {str(n): id_hash(ids[:n]) for n in cfg["sizes"]}
+    return hashes
+
+
+def check_ids(cfg, seed, n, ids):
+    """Offline check for analysis, resumption and evaluation, including v1 manifests."""
+    if (len(ids) != n or len(set(ids)) != n or
+            any(type(i) is not int or not 0 <= i < 8530 for i in ids)):
+        raise ValueError("Invalid training IDs")
+    if cfg.get("sampling") == "paired":
+        digest = cfg["train_id_sha256"][str(seed)][str(n)]
+    elif cfg.get("sample_seed") == 100 and cfg["layers"] == 6:
+        digest = id_hash(reference_ids(n))
+    else:
+        raise ValueError("Unknown sampling protocol")
+    if id_hash(ids) != digest:
+        raise ValueError(f"Unexpected sample IDs for seed={seed}, N={n}")
 
 
 def verify_assets(assets, test=False):
@@ -66,14 +112,14 @@ def verify_assets(assets, test=False):
     for name in names:
         if sha(assets / name) != expected[name]:
             raise ValueError(f"SHA256 mismatch: {assets / name}")
-    if any(ids_for(4096)[:n] != ids_for(n) for n in SIZES):
-        raise ValueError("Training IDs must be nested")
     return {k: expected[k] for k in names}
 
 
-def design(suite, sizes, seeds, epochs=None, smoke=False):
+def design(suite, sizes, seeds, epochs=None, smoke=False, layers=6):
+    if layers not in (6, 12):
+        raise ValueError("Expected 6 or 12 layers")
     if smoke:
-        suite, sizes, seeds, epochs = "main", [32], [100], [1]
+        suite, sizes, seeds, epochs = "main", [32], seeds or [100], [1]
     elif suite == "pooling":
         if epochs is not None:
             raise ValueError("pooling has no SPT. Use main or spt with --spt-epochs")
@@ -96,7 +142,7 @@ def design(suite, sizes, seeds, epochs=None, smoke=False):
                              patience=(1 if smoke else 10) if early else 0,
                              selection="min_ce" if early else "last"))
     return dict(dataset="rt", suite=suite, smoke=smoke, sizes=sorted(sizes), seeds=sorted(seeds),
-                sample_seed=100, batch=BATCH, layers=6, heads=6, hidden=384, ffn=3072,
+                sampling="paired", batch=BATCH, layers=layers, heads=layers, hidden=64*layers, ffn=3072,
                 precision="fp32", lr=1e-5, spt_lr=5e-5, mask_rate=0.15, spt_schedule=200,
                 milestones=sorted(epochs), jobs=jobs)
 

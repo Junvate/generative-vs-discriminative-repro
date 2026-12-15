@@ -5,12 +5,12 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import torch
-from sklearn.metrics import f1_score
+from sklearn.metrics import f1_score, roc_auc_score
 from transformers import BertConfig
 
 from model import backbone, body_mean, classifier, classify, corrupt, fingerprint, masked_model, transfer
-from protocol import SIZES, design, ids_for
-from report import metrics
+from protocol import (ROOT, SIZES, check_ids, design, id_hash, read, reference_ids, sample_ids)
+from report import auc, calibration, metrics
 
 
 def tiny():
@@ -29,9 +29,67 @@ class OptimizationTests(unittest.TestCase):
         self.assertEqual(len(design("sweep", SIZES, [100])["jobs"]), 16)
         self.assertEqual(design("pooling", SIZES, [100])["milestones"], [])
         for n in SIZES:
-            self.assertEqual(ids_for(4096)[:n], ids_for(n))
+            self.assertEqual(reference_ids(4096)[:n], reference_ids(n))
         with self.assertRaises(ValueError):
             design("main", SIZES, [100], [0, 5])
+
+    def test_paired_sampling(self):
+        # Freeze the shuffle order of aligned/train.py independently of torch.
+        labels = [0, 1] * 32
+        import random
+        for seed in (100, 101, 102):
+            rng = random.Random(seed)
+            negatives, positives = list(range(0, 64, 2)), list(range(1, 64, 2))
+            rng.shuffle(negatives)
+            rng.shuffle(positives)
+            expected = [i for pair in zip(negatives, positives) for i in pair][:32]
+            self.assertEqual(sample_ids(labels, seed, 32), expected)
+            self.assertEqual(sample_ids(labels, seed, 16), expected[:16])
+            cfg = design("main", [32], [seed], layers=12)
+            self.assertEqual((cfg["layers"], cfg["heads"], cfg["hidden"], cfg["ffn"]), (12,12,768,3072))
+            cfg["train_id_sha256"] = {str(seed): {"32": id_hash(expected)}}
+            check_ids(cfg, seed, 32, expected)
+            with self.assertRaises(ValueError):
+                check_ids(cfg, seed, 32, expected[::-1])
+        self.assertNotEqual(sample_ids(labels, 100, 32), sample_ids(labels, 101, 32))
+        for n in SIZES:
+            source = ROOT / f"aligned/enc_lr_review/lr1e-5/rt/enc-12-{n}/train_ids.json"
+            self.assertEqual(reference_ids(n), read(source))
+
+    def test_calibration_and_ties(self):
+        scores = [.1, .5, .5, .9]
+        labels = [0, 0, 1, 1]
+        rows = [dict(label=y, prediction=int(p > .5), p_positive=p) for p,y in zip(scores, labels)]
+        self.assertAlmostEqual(auc(rows), roc_auc_score(labels, scores))
+        self.assertAlmostEqual(calibration(rows)["ece10"], .05)
+        self.assertAlmostEqual(calibration(rows)["brier"], .13)
+
+    def test_effects_and_history(self):
+        from analyze import contrasts
+        from overfit import diagnose
+        scores = [.5, .55, .54, .59, .51, .61]
+        block = [dict(j, layers=6, samples=256, seed=100, f1=s)
+                 for j, s in zip(design("main", SIZES, [100])["jobs"], scores)]
+        effects = {r["comparison"]: r["delta_pp"] for r in contrasts(block)}
+        self.assertEqual(len(effects), 9)
+        self.assertAlmostEqual(effects["interaction_p5"], 5)
+        self.assertAlmostEqual(effects["joint_p5-early_cls"], 11)
+        point = dict(block[0], epoch=1, train_loss=.5, ce=.6, accuracy=.6,
+                     confidence=None, ece10=None, brier=None, positive_rate=.6, selected=0)
+        end = dict(point, epoch=2, train_loss=.2, ce=.8, f1=.63, selected=1, ece10=.21)
+        result = diagnose([point,end])
+        self.assertEqual(result["train_down_val_up"], 1)
+        self.assertAlmostEqual(result["delta_f1_pp"], 13)
+        self.assertIsNone(result["delta_ece10_pp"])
+
+    def test_legacy_evaluation_guard(self):
+        from run import LEGACY_CODE, check_test_config
+        cfg = dict(sample_seed=100, seeds=[100], layers=6, code=LEGACY_CODE, device="cuda")
+        current = dict(code={"new": "build"}, device="cuda")
+        check_test_config(cfg, current)
+        for change in [dict(device="cpu"), dict(seeds=[101]), dict(layers=12), dict(code={})]:
+            with self.assertRaises(ValueError):
+                check_test_config(dict(cfg, **change), current)
 
     def test_pooling_and_gradients(self):
         hidden = torch.tensor([[[10.], [1.], [3.], [50.], [88.]]], requires_grad=True)

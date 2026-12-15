@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 from statistics import mean, stdev
 
-from protocol import BATCH, group_path, groups, read, table
+from protocol import BATCH, check_ids, group_path, groups, id_hash, read, table
 
 
 def metrics(rows):
@@ -23,6 +23,36 @@ def metrics(rows):
                 positive_rate=sum(b for _, b in pairs) / n)
 
 
+def calibration(rows):
+    """Top-label ECE, ten equal-width bins on [0,1], and binary Brier score."""
+    bins = [0.] * 10
+    total = brier = 0.
+    for row in rows:
+        p, y, pred = float(row["p_positive"]), int(row["label"]), int(row["prediction"])
+        if not 0 <= p <= 1 or (p - .5) * (2 * pred - 1) < -1e-6:
+            raise ValueError("Invalid probability or inconsistent class prediction")
+        confidence = max(p, 1-p)
+        total += confidence
+        brier += (p-y)**2
+        bins[min(int(confidence*10), 9)] += confidence - (pred == y)
+    return dict(confidence=total/len(rows), ece10=sum(map(abs, bins))/len(rows), brier=brier/len(rows))
+
+
+def auc(rows):
+    """Area under ROC, counting tied positive/negative scores as 1/2."""
+    from itertools import groupby
+    items = sorted((float(r["p_positive"]), int(r["label"])) for r in rows)
+    wins = neg = pos = 0
+    for _, group in groupby(items, key=lambda t: t[0]):
+        labels = [y for _, y in group]
+        positives = sum(labels)
+        negatives = len(labels) - positives
+        wins += positives * (neg + negatives / 2)
+        neg += negatives
+        pos += positives
+    return wins / (pos * neg)
+
+
 def csv_rows(file):
     with file.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -34,6 +64,8 @@ def collect(out, split):
     rows, labels = [], None
     for seed, n in groups(cfg):
         base = group_path(out, seed, n)
+        train_ids = read(base / "train_ids.json")
+        check_ids(cfg, seed, n, train_ids)
         initial, sources = set(), {}
         if cfg["milestones"]:
             pre = read(base / "pretrain/result.json")
@@ -48,9 +80,18 @@ def collect(out, split):
                     or r["source_sha256"] != source or r["steps"] != r["epochs_run"] * n // BATCH):
                 raise ValueError(f"Not a paired run: {folder}")
             history = csv_rows(folder / "history.csv")
-            if len(history) != r["epochs_run"] or (not job["patience"] and len(history) != job["epochs"]):
+            if (not history or len(history) != r["epochs_run"] or len(history) > job["epochs"]
+                    or (not job["patience"] and len(history) != job["epochs"])
+                    or any(int(rec["epoch"]) != i or int(rec["steps"]) != i*n//BATCH
+                           for i, rec in enumerate(history, 1))):
                 raise ValueError(f"Incomplete training history: {folder}")
             selected = min(history, key=lambda x: float(x["ce"])) if job["patience"] else history[-1]
+            for ref, rec in [(r["selected"], selected), (r["last"], history[-1]),
+                             (r["min_ce"], min(history, key=lambda x: float(x["ce"])))]:
+                if int(rec["epoch"]) != ref["epoch"] or any(
+                        not math.isclose(float(rec[k]), ref[k], abs_tol=1e-9)
+                        for k in ("ce", "f1", "accuracy", "positive_rate")):
+                    raise ValueError(f"Mismatch between result and history: {folder}")
             score = r["selected"] if split == "validation" else read(folder / "test.json")
             if int(selected["epoch"]) != score["epoch"] or (split == "test" and
                     r["file_sha256"] != score["file_sha256"]):
@@ -65,11 +106,16 @@ def collect(out, split):
             for key, value in metrics(preds).items():
                 if not math.isclose(value, score[key], abs_tol=1e-9):
                     raise ValueError(f"Prediction mismatch for {key}: {folder}")
-            rows.append(dict(samples=n, seed=seed, policy=job["policy"], pooling=job["pooling"],
+            prob = calibration(preds)
+            if any(k in score and not math.isclose(score[k], v, abs_tol=1e-8) for k,v in prob.items()):
+                raise ValueError(f"Probability metric mismatch: {folder}")
+            rows.append(dict(layers=cfg["layers"], samples=n, seed=seed,
+                             sample_seed=cfg.get("sample_seed", seed), train_id_sha256=id_hash(train_ids),
+                             name=job["name"], policy=job["policy"], pooling=job["pooling"],
                              pre=job["pre"], epoch=score["epoch"], epochs_run=r["epochs_run"],
                              f1=score["f1"], accuracy=score["accuracy"], ce=score["ce"],
                              positive_rate=score["positive_rate"], seconds=r["seconds"],
-                             peak_mib=r["peak_mib"]))
+                             peak_mib=r["peak_mib"], auc=auc(preds), **prob))
     return rows
 
 
@@ -84,9 +130,10 @@ def summarize(out, split="validation", plot=False):
         grouped.setdefault((n, rule, e, pool), []).append(r)
     avgs = []
     for (n, rule, e, pool), sub in sorted(grouped.items()):
-        avgs.append(dict(samples=n, policy=rule, pre=e, pooling=pool, seeds=len(sub),
+        avgs.append(dict(layers=sub[0]["layers"], samples=n, policy=rule, pre=e, pooling=pool, seeds=len(sub),
                          **{k: mean(r[k] for r in sub) for k in
-                            ("f1", "accuracy", "ce", "positive_rate", "vs_cls_pp", "vs_no_spt_pp")},
+                            ("f1", "accuracy", "ce", "positive_rate", "auc", "confidence", "ece10",
+                             "brier", "vs_cls_pp", "vs_no_spt_pp")},
                          f1_sd=stdev(r["f1"] for r in sub) if len(sub) > 1 else None))
     report = out / "report"
     report.mkdir(exist_ok=True)
@@ -113,7 +160,8 @@ def draw(avgs, split, report):
         fixed_epochs = 1 if n == 32 else 30
         labels = ["Early" if rule == "early" else f"{fixed_epochs}/{e}" for rule, e in ticks]
         ax.set_xticks(range(len(ticks)), labels, rotation=30)
-        ax.set_title("Smoke test only" if n == 32 else f"N = {n:,}   |   seeds = {block[0]['seeds']}")
+        title = "Smoke test only" if n == 32 else f"N = {n:,}   |   seeds = {block[0]['seeds']}"
+        ax.set_title(f"RT-{block[0]['layers']}    {title}")
         ax.set_ylim(0, 100)
         ax.spines[["top", "right"]].set_visible(False)
         ax.set_xlabel("Early stopping or fixed epochs / SPT epochs")

@@ -12,12 +12,12 @@ from protocol import BATCH
 
 
 class Corpus:
-    def __init__(self, assets, smoke=False, test=False):
+    def __init__(self, assets, smoke=False, test=False, layers=6):
         folder = assets / "bert-base-uncased"
         self.tok = AutoTokenizer.from_pretrained(folder, local_files_only=True)
         self.config = BertConfig.from_pretrained(folder, local_files_only=True)
-        self.config.num_hidden_layers = self.config.num_attention_heads = 6
-        self.config.hidden_size, self.config.num_labels = 384, 2
+        self.config.num_hidden_layers = self.config.num_attention_heads = layers
+        self.config.hidden_size, self.config.num_labels = layers * 64, 2
         if (self.config.intermediate_size, self.config.vocab_size, self.tok.padding_side) != (3072, 30522, "right"):
             raise ValueError("Expected the original right-padded BERT tokenizer and FFN")
         self.train = {} if test else self.load(assets, "train")
@@ -133,7 +133,7 @@ def loss_for(model, data, ids, device, pooling, rng, rate):
 
 @torch.inference_mode()
 def evaluate(model, data, split, device, pooling):
-    from report import metrics
+    from report import metrics, calibration
     model.eval()
     rows, ce = [], 0.
     for ids in DataLoader(list(split), batch_size=BATCH, collate_fn=list):
@@ -145,4 +145,4 @@ def evaluate(model, data, split, device, pooling):
             rows.append(dict(id=i, label=y, prediction=p, p_positive=prob))
     if not 0 <= ce < float("inf"):
         raise FloatingPointError("Invalid evaluation loss")
-    return dict(ce=ce / len(rows), **metrics(rows)), rows
+    return dict(ce=ce / len(rows), **metrics(rows), **calibration(rows)), rows

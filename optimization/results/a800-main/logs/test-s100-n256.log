@@ -1,0 +1,14 @@
+START test device=2
+TEST early-cls-p0 {'ce': 0.6819769329693707, 'f1': 0.5556904748267371, 'accuracy': 0.5562851782363978, 'positive_rate': 0.5365853658536586}
+TEST early-mean-p0 {'ce': 0.6854264982198461, 'f1': 0.5156746933212176, 'accuracy': 0.524390243902439, 'positive_rate': 0.6341463414634146}
+TEST fixed-cls-p0 {'ce': 0.6895035485165651, 'f1': 0.5285167521549038, 'accuracy': 0.550656660412758, 'positive_rate': 0.28330206378986866}
+TEST fixed-mean-p0 {'ce': 0.6926561515729378, 'f1': 0.5797240214024219, 'accuracy': 0.5797373358348968, 'positive_rate': 0.49437148217636023}
+TEST fixed-cls-p5 {'ce': 0.6928281690121592, 'f1': 0.3333333333333333, 'accuracy': 0.5, 'positive_rate': 0.0}
+TEST fixed-mean-p5 {'ce': 0.6904910013331258, 'f1': 0.5770736352094795, 'accuracy': 0.5778611632270169, 'positive_rate': 0.45684803001876173}
+START test device=5
+SKIP test early-cls-p0
+SKIP test early-mean-p0
+SKIP test fixed-cls-p0
+SKIP test fixed-mean-p0
+SKIP test fixed-cls-p5
+SKIP test fixed-mean-p5

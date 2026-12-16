@@ -1,0 +1,50 @@
+{
+  "epochs_run": 30,
+  "steps": 480,
+  "seconds": 19.74799888394773,
+  "peak_mib": 642.20263671875,
+  "selected": {
+    "epoch": 30,
+    "ce": 0.690931007517659,
+    "f1": 0.5556278229448962,
+    "accuracy": 0.5562851782363978,
+    "positive_rate": 0.46153846153846156,
+    "confidence": 0.6257648220876368,
+    "ece10": 0.06947964385123906,
+    "brier": 0.24789423376634395
+  },
+  "last": {
+    "epoch": 30,
+    "ce": 0.690931007517659,
+    "f1": 0.5556278229448962,
+    "accuracy": 0.5562851782363978,
+    "positive_rate": 0.46153846153846156,
+    "confidence": 0.6257648220876368,
+    "ece10": 0.06947964385123906,
+    "brier": 0.24789423376634395
+  },
+  "min_ce": {
+    "epoch": 18,
+    "ce": 0.6821068603594352,
+    "f1": 0.5489505744098229,
+    "accuracy": 0.5525328330206379,
+    "positive_rate": 0.41088180112570355,
+    "confidence": 0.5778624269601105,
+    "ece10": 0.026240214439874295,
+    "brier": 0.2444706277462509
+  },
+  "file_sha256": "15f070031aee55b6c09a12463590af68ea7a6afdee0a9d81a717d91ae281a440",
+  "job": {
+    "name": "fixed-mean-p0",
+    "pooling": "mean",
+    "pre": 0,
+    "policy": "fixed",
+    "epochs": 30,
+    "patience": 0,
+    "selection": "last"
+  },
+  "seed": 102,
+  "samples": 256,
+  "initial_sha256": "55ae7e0400b33ff4dc33b8f60e61014f75be5c771c6cd69cd78d13ac9b3603b4",
+  "source_sha256": "55ae7e0400b33ff4dc33b8f60e61014f75be5c771c6cd69cd78d13ac9b3603b4"
+}

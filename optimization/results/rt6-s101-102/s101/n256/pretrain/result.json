@@ -1,0 +1,13 @@
+{
+  "epochs_run": 5,
+  "steps": 80,
+  "seconds": 3.017098674084991,
+  "peak_mib": 652.65478515625,
+  "snapshots": {
+    "5": {
+      "backbone_sha256": "d9cc149e4e18c97abaf6705a22ab93d4945a2233d39003e8282a7b114df8c31d",
+      "file_sha256": "64344aa78b47bb3be963668cb59eb15503448276993f338e78ff98b218cfe8d9"
+    }
+  },
+  "initial_sha256": "0c2395c70fd72c0acc28c633f8883347d0b0686fb0cf2efdaaf1ca62a7f59fed"
+}

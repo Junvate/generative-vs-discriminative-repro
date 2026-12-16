@@ -1,0 +1,174 @@
+START train device=6
+early-cls-p0 1/200 steps=16 loss=0.73591 val_f1=0.33333 ce=0.69351
+early-cls-p0 2/200 steps=32 loss=0.70968 val_f1=0.33333 ce=0.73431
+early-cls-p0 3/200 steps=48 loss=0.74372 val_f1=0.33333 ce=0.71379
+early-cls-p0 4/200 steps=64 loss=0.70089 val_f1=0.33333 ce=0.69709
+early-cls-p0 5/200 steps=80 loss=0.69284 val_f1=0.33333 ce=0.69923
+early-cls-p0 6/200 steps=96 loss=0.68564 val_f1=0.42245 ce=0.69014
+early-cls-p0 7/200 steps=112 loss=0.67662 val_f1=0.37078 ce=0.69292
+early-cls-p0 8/200 steps=128 loss=0.70876 val_f1=0.55619 ce=0.68263
+early-cls-p0 9/200 steps=144 loss=0.64937 val_f1=0.33250 ce=0.93403
+early-cls-p0 10/200 steps=160 loss=0.62881 val_f1=0.44946 ce=0.75118
+early-cls-p0 11/200 steps=176 loss=0.50004 val_f1=0.53875 ce=0.77027
+early-cls-p0 12/200 steps=192 loss=0.42751 val_f1=0.55355 ce=0.91400
+early-cls-p0 13/200 steps=208 loss=0.30123 val_f1=0.56393 ce=0.97081
+early-cls-p0 14/200 steps=224 loss=0.22541 val_f1=0.56968 ce=1.08292
+early-cls-p0 15/200 steps=240 loss=0.16125 val_f1=0.54760 ce=1.37735
+early-cls-p0 16/200 steps=256 loss=0.16953 val_f1=0.42755 ce=2.05400
+early-cls-p0 17/200 steps=272 loss=0.18308 val_f1=0.56768 ce=1.55934
+early-cls-p0 18/200 steps=288 loss=0.08215 val_f1=0.56296 ce=1.71557
+DONE early-cls-p0 {'epoch': 8, 'ce': 0.6826263095827084, 'f1': 0.5561925723604831, 'accuracy': 0.5581613508442776, 'positive_rate': 0.5666041275797373, 'confidence': 0.5354555174848152, 'ece10': 0.022705833359462458, 'brier': 0.2447662107290027}
+early-mean-p0 1/200 steps=16 loss=0.73310 val_f1=0.33333 ce=0.69660
+early-mean-p0 2/200 steps=32 loss=0.70296 val_f1=0.33333 ce=0.73038
+early-mean-p0 3/200 steps=48 loss=0.73701 val_f1=0.33333 ce=0.70597
+early-mean-p0 4/200 steps=64 loss=0.68814 val_f1=0.33333 ce=0.70327
+early-mean-p0 5/200 steps=80 loss=0.68966 val_f1=0.42937 ce=0.68893
+early-mean-p0 6/200 steps=96 loss=0.64243 val_f1=0.54138 ce=0.68357
+early-mean-p0 7/200 steps=112 loss=0.53952 val_f1=0.41087 ce=0.89898
+early-mean-p0 8/200 steps=128 loss=0.46780 val_f1=0.53898 ce=0.84760
+early-mean-p0 9/200 steps=144 loss=0.35939 val_f1=0.47663 ce=1.17322
+early-mean-p0 10/200 steps=160 loss=0.36806 val_f1=0.57654 ce=0.95521
+early-mean-p0 11/200 steps=176 loss=0.19134 val_f1=0.56107 ce=1.02134
+early-mean-p0 12/200 steps=192 loss=0.19584 val_f1=0.55255 ce=1.13733
+early-mean-p0 13/200 steps=208 loss=0.19507 val_f1=0.48797 ce=1.46164
+early-mean-p0 14/200 steps=224 loss=0.16194 val_f1=0.51071 ce=1.44948
+early-mean-p0 15/200 steps=240 loss=0.12913 val_f1=0.55172 ce=1.40283
+early-mean-p0 16/200 steps=256 loss=0.13106 val_f1=0.55333 ce=1.47375
+DONE early-mean-p0 {'epoch': 6, 'ce': 0.6835674013921512, 'f1': 0.5413817238478679, 'accuracy': 0.5600375234521576, 'positive_rate': 0.701688555347092, 'confidence': 0.5774592840257774, 'ece10': 0.019420172075616932, 'brier': 0.24523415868441747}
+fixed-cls-p0 1/30 steps=16 loss=0.73611 val_f1=0.33333 ce=0.69425
+fixed-cls-p0 2/30 steps=32 loss=0.70786 val_f1=0.33333 ce=0.73230
+fixed-cls-p0 3/30 steps=48 loss=0.74013 val_f1=0.33333 ce=0.70748
+fixed-cls-p0 4/30 steps=64 loss=0.69779 val_f1=0.33333 ce=0.69548
+fixed-cls-p0 5/30 steps=80 loss=0.69093 val_f1=0.33333 ce=0.69988
+fixed-cls-p0 6/30 steps=96 loss=0.68435 val_f1=0.49077 ce=0.68921
+fixed-cls-p0 7/30 steps=112 loss=0.67759 val_f1=0.42905 ce=0.68941
+fixed-cls-p0 8/30 steps=128 loss=0.70484 val_f1=0.41787 ce=0.68966
+fixed-cls-p0 9/30 steps=144 loss=0.66372 val_f1=0.56113 ce=0.68180
+fixed-cls-p0 10/30 steps=160 loss=0.59753 val_f1=0.55796 ce=0.68707
+fixed-cls-p0 11/30 steps=176 loss=0.52670 val_f1=0.42797 ce=0.89563
+fixed-cls-p0 12/30 steps=192 loss=0.43857 val_f1=0.54457 ce=0.81174
+fixed-cls-p0 13/30 steps=208 loss=0.35497 val_f1=0.49460 ce=1.05900
+fixed-cls-p0 14/30 steps=224 loss=0.31294 val_f1=0.56565 ce=0.94993
+fixed-cls-p0 15/30 steps=240 loss=0.23613 val_f1=0.55952 ce=1.04945
+fixed-cls-p0 16/30 steps=256 loss=0.20949 val_f1=0.56880 ce=1.05127
+fixed-cls-p0 17/30 steps=272 loss=0.13935 val_f1=0.56046 ce=1.17150
+fixed-cls-p0 18/30 steps=288 loss=0.12952 val_f1=0.49071 ce=1.59421
+fixed-cls-p0 19/30 steps=304 loss=0.11945 val_f1=0.58563 ce=1.25675
+fixed-cls-p0 20/30 steps=320 loss=0.12308 val_f1=0.58703 ce=1.33075
+fixed-cls-p0 21/30 steps=336 loss=0.10201 val_f1=0.56060 ce=1.48470
+fixed-cls-p0 22/30 steps=352 loss=0.08548 val_f1=0.56728 ce=1.50847
+fixed-cls-p0 23/30 steps=368 loss=0.04814 val_f1=0.59036 ce=1.53593
+fixed-cls-p0 24/30 steps=384 loss=0.05866 val_f1=0.58799 ce=1.58720
+fixed-cls-p0 25/30 steps=400 loss=0.06898 val_f1=0.55962 ce=1.70186
+fixed-cls-p0 26/30 steps=416 loss=0.02826 val_f1=0.55347 ce=1.81146
+fixed-cls-p0 27/30 steps=432 loss=0.02684 val_f1=0.57510 ce=1.73366
+fixed-cls-p0 28/30 steps=448 loss=0.03129 val_f1=0.58442 ce=1.73739
+fixed-cls-p0 29/30 steps=464 loss=0.02247 val_f1=0.57834 ce=1.75697
+fixed-cls-p0 30/30 steps=480 loss=0.01882 val_f1=0.58337 ce=1.75982
+DONE fixed-cls-p0 {'epoch': 30, 'ce': 1.759822883480709, 'f1': 0.583370890960818, 'accuracy': 0.5834896810506567, 'positive_rate': 0.5168855534709194, 'confidence': 0.9397117450652472, 'ece10': 0.3562220640145906, 'brier': 0.3757172988711492}
+fixed-mean-p0 1/30 steps=16 loss=0.73339 val_f1=0.33333 ce=0.69773
+fixed-mean-p0 2/30 steps=32 loss=0.70114 val_f1=0.33333 ce=0.72597
+fixed-mean-p0 3/30 steps=48 loss=0.72964 val_f1=0.33333 ce=0.70417
+fixed-mean-p0 4/30 steps=64 loss=0.68575 val_f1=0.33333 ce=0.70005
+fixed-mean-p0 5/30 steps=80 loss=0.68839 val_f1=0.35048 ce=0.69905
+fixed-mean-p0 6/30 steps=96 loss=0.64227 val_f1=0.44343 ce=0.69709
+fixed-mean-p0 7/30 steps=112 loss=0.58160 val_f1=0.55602 ce=0.69714
+fixed-mean-p0 8/30 steps=128 loss=0.59330 val_f1=0.37319 ce=0.99126
+fixed-mean-p0 9/30 steps=144 loss=0.51548 val_f1=0.38576 ce=1.03273
+fixed-mean-p0 10/30 steps=160 loss=0.41827 val_f1=0.56179 ce=0.79974
+fixed-mean-p0 11/30 steps=176 loss=0.35583 val_f1=0.51143 ce=0.97169
+fixed-mean-p0 12/30 steps=192 loss=0.26917 val_f1=0.51603 ce=1.04723
+fixed-mean-p0 13/30 steps=208 loss=0.29261 val_f1=0.57173 ce=0.96504
+fixed-mean-p0 14/30 steps=224 loss=0.21342 val_f1=0.52311 ce=1.15429
+fixed-mean-p0 15/30 steps=240 loss=0.16902 val_f1=0.56884 ce=1.02041
+fixed-mean-p0 16/30 steps=256 loss=0.14221 val_f1=0.56374 ce=1.05431
+fixed-mean-p0 17/30 steps=272 loss=0.11021 val_f1=0.56052 ce=1.26081
+fixed-mean-p0 18/30 steps=288 loss=0.07248 val_f1=0.56275 ce=1.23270
+fixed-mean-p0 19/30 steps=304 loss=0.08303 val_f1=0.56626 ce=1.29635
+fixed-mean-p0 20/30 steps=320 loss=0.05096 val_f1=0.55973 ce=1.32006
+fixed-mean-p0 21/30 steps=336 loss=0.03189 val_f1=0.56291 ce=1.41998
+fixed-mean-p0 22/30 steps=352 loss=0.04674 val_f1=0.56750 ce=1.48675
+fixed-mean-p0 23/30 steps=368 loss=0.02185 val_f1=0.57498 ce=1.52371
+fixed-mean-p0 24/30 steps=384 loss=0.01924 val_f1=0.56297 ce=1.60812
+fixed-mean-p0 25/30 steps=400 loss=0.01987 val_f1=0.57105 ce=1.64096
+fixed-mean-p0 26/30 steps=416 loss=0.01141 val_f1=0.57135 ce=1.68224
+fixed-mean-p0 27/30 steps=432 loss=0.01278 val_f1=0.57276 ce=1.69835
+fixed-mean-p0 28/30 steps=448 loss=0.01203 val_f1=0.57411 ce=1.71376
+fixed-mean-p0 29/30 steps=464 loss=0.00654 val_f1=0.57266 ce=1.73143
+fixed-mean-p0 30/30 steps=480 loss=0.01203 val_f1=0.57311 ce=1.73260
+DONE fixed-mean-p0 {'epoch': 30, 'ce': 1.732596698889813, 'f1': 0.5731072437899747, 'accuracy': 0.573170731707317, 'positive_rate': 0.5121951219512195, 'confidence': 0.9324960828941481, 'ece10': 0.35932535118683095, 'brier': 0.378192939981533}
+pretrain 1/5 steps=16 loss=9.57172
+pretrain 2/5 steps=32 loss=8.89066
+pretrain 3/5 steps=48 loss=8.22238
+pretrain 4/5 steps=64 loss=7.88893
+pretrain 5/5 steps=80 loss=7.58375
+fixed-cls-p5 1/30 steps=16 loss=0.70686 val_f1=0.33333 ce=0.69350
+fixed-cls-p5 2/30 steps=32 loss=0.70117 val_f1=0.33333 ce=0.69408
+fixed-cls-p5 3/30 steps=48 loss=0.70518 val_f1=0.33333 ce=0.69569
+fixed-cls-p5 4/30 steps=64 loss=0.69863 val_f1=0.33333 ce=0.69519
+fixed-cls-p5 5/30 steps=80 loss=0.69470 val_f1=0.34032 ce=0.69309
+fixed-cls-p5 6/30 steps=96 loss=0.69679 val_f1=0.33333 ce=0.69320
+fixed-cls-p5 7/30 steps=112 loss=0.69688 val_f1=0.33333 ce=0.69378
+fixed-cls-p5 8/30 steps=128 loss=0.70265 val_f1=0.33333 ce=0.69315
+fixed-cls-p5 9/30 steps=144 loss=0.69676 val_f1=0.33333 ce=0.69319
+fixed-cls-p5 10/30 steps=160 loss=0.69581 val_f1=0.33333 ce=0.69682
+fixed-cls-p5 11/30 steps=176 loss=0.68552 val_f1=0.33333 ce=0.69549
+fixed-cls-p5 12/30 steps=192 loss=0.68603 val_f1=0.52151 ce=0.69139
+fixed-cls-p5 13/30 steps=208 loss=0.68198 val_f1=0.33664 ce=1.34377
+fixed-cls-p5 14/30 steps=224 loss=0.59260 val_f1=0.56149 ce=0.91818
+fixed-cls-p5 15/30 steps=240 loss=0.35565 val_f1=0.57539 ce=0.98331
+fixed-cls-p5 16/30 steps=256 loss=0.28174 val_f1=0.57415 ce=0.99573
+fixed-cls-p5 17/30 steps=272 loss=0.19548 val_f1=0.55427 ce=1.28798
+fixed-cls-p5 18/30 steps=288 loss=0.15216 val_f1=0.56640 ce=1.35182
+fixed-cls-p5 19/30 steps=304 loss=0.15068 val_f1=0.53352 ce=1.56752
+fixed-cls-p5 20/30 steps=320 loss=0.21672 val_f1=0.57313 ce=1.34208
+fixed-cls-p5 21/30 steps=336 loss=0.07629 val_f1=0.57482 ce=1.56508
+fixed-cls-p5 22/30 steps=352 loss=0.08166 val_f1=0.58010 ce=1.68366
+fixed-cls-p5 23/30 steps=368 loss=0.06182 val_f1=0.58019 ce=1.74622
+fixed-cls-p5 24/30 steps=384 loss=0.02489 val_f1=0.58402 ce=1.86737
+fixed-cls-p5 25/30 steps=400 loss=0.03638 val_f1=0.58247 ce=1.89776
+fixed-cls-p5 26/30 steps=416 loss=0.03390 val_f1=0.58102 ce=1.93149
+fixed-cls-p5 27/30 steps=432 loss=0.01350 val_f1=0.58912 ce=2.01554
+fixed-cls-p5 28/30 steps=448 loss=0.03956 val_f1=0.58522 ce=2.02860
+fixed-cls-p5 29/30 steps=464 loss=0.01678 val_f1=0.58788 ce=2.04048
+fixed-cls-p5 30/30 steps=480 loss=0.00828 val_f1=0.58795 ce=2.05485
+DONE fixed-cls-p5 {'epoch': 30, 'ce': 2.0548535815770363, 'f1': 0.5879534854644277, 'accuracy': 0.5881801125703565, 'positive_rate': 0.47654784240150094, 'confidence': 0.9619247773012424, 'ece10': 0.37533748339947687, 'brier': 0.38442034125208796}
+fixed-mean-p5 1/30 steps=16 loss=0.70734 val_f1=0.33333 ce=0.69392
+fixed-mean-p5 2/30 steps=32 loss=0.69850 val_f1=0.33333 ce=0.69400
+fixed-mean-p5 3/30 steps=48 loss=0.70467 val_f1=0.33333 ce=0.69645
+fixed-mean-p5 4/30 steps=64 loss=0.69580 val_f1=0.33333 ce=0.69539
+fixed-mean-p5 5/30 steps=80 loss=0.69312 val_f1=0.33333 ce=0.69305
+fixed-mean-p5 6/30 steps=96 loss=0.69893 val_f1=0.33333 ce=0.69332
+fixed-mean-p5 7/30 steps=112 loss=0.69867 val_f1=0.33333 ce=0.69331
+fixed-mean-p5 8/30 steps=128 loss=0.69736 val_f1=0.33333 ce=0.69304
+fixed-mean-p5 9/30 steps=144 loss=0.69338 val_f1=0.33333 ce=0.69269
+fixed-mean-p5 10/30 steps=160 loss=0.66503 val_f1=0.54120 ce=0.70297
+fixed-mean-p5 11/30 steps=176 loss=0.48240 val_f1=0.56754 ce=0.81145
+fixed-mean-p5 12/30 steps=192 loss=0.27511 val_f1=0.51178 ce=1.13389
+fixed-mean-p5 13/30 steps=208 loss=0.35835 val_f1=0.56489 ce=0.93361
+fixed-mean-p5 14/30 steps=224 loss=0.18144 val_f1=0.57221 ce=1.34425
+fixed-mean-p5 15/30 steps=240 loss=0.19904 val_f1=0.54165 ce=1.55139
+fixed-mean-p5 16/30 steps=256 loss=0.15886 val_f1=0.57211 ce=1.51958
+fixed-mean-p5 17/30 steps=272 loss=0.06627 val_f1=0.57924 ce=1.65978
+fixed-mean-p5 18/30 steps=288 loss=0.10812 val_f1=0.57964 ce=1.75600
+fixed-mean-p5 19/30 steps=304 loss=0.18719 val_f1=0.49742 ce=2.20536
+fixed-mean-p5 20/30 steps=320 loss=0.07644 val_f1=0.57831 ce=1.85394
+fixed-mean-p5 21/30 steps=336 loss=0.01603 val_f1=0.56157 ce=1.98758
+fixed-mean-p5 22/30 steps=352 loss=0.05003 val_f1=0.58236 ce=1.99959
+fixed-mean-p5 23/30 steps=368 loss=0.00435 val_f1=0.58187 ce=2.04551
+fixed-mean-p5 24/30 steps=384 loss=0.01176 val_f1=0.58174 ce=2.11017
+fixed-mean-p5 25/30 steps=400 loss=0.00630 val_f1=0.58108 ce=2.16659
+fixed-mean-p5 26/30 steps=416 loss=0.01304 val_f1=0.58792 ce=2.19894
+fixed-mean-p5 27/30 steps=432 loss=0.01071 val_f1=0.58879 ce=2.20485
+fixed-mean-p5 28/30 steps=448 loss=0.01222 val_f1=0.58647 ce=2.21953
+fixed-mean-p5 29/30 steps=464 loss=0.00182 val_f1=0.58208 ce=2.23017
+fixed-mean-p5 30/30 steps=480 loss=0.00708 val_f1=0.59088 ce=2.23137
+DONE fixed-mean-p5 {'epoch': 30, 'ce': 2.231371161638013, 'f1': 0.5908777217543167, 'accuracy': 0.5909943714821764, 'positive_rate': 0.4831144465290807, 'confidence': 0.9644327664564475, 'ece10': 0.3734383949742711, 'brier': 0.3865786042040361}
+START train device=4
+SKIP early-cls-p0
+SKIP early-mean-p0
+SKIP fixed-cls-p0
+SKIP fixed-mean-p0
+SKIP pretrain
+SKIP fixed-cls-p5
+SKIP fixed-mean-p5

@@ -1,0 +1,41 @@
+{
+  "epochs_run": 30,
+  "steps": 480,
+  "seconds": 18.20374322962016,
+  "peak_mib": 592.8076171875,
+  "selected": {
+    "epoch": 30,
+    "ce": 0.6927998634037784,
+    "f1": 0.3333333333333333,
+    "accuracy": 0.5,
+    "positive_rate": 0.0
+  },
+  "last": {
+    "epoch": 30,
+    "ce": 0.6927998634037784,
+    "f1": 0.3333333333333333,
+    "accuracy": 0.5,
+    "positive_rate": 0.0
+  },
+  "min_ce": {
+    "epoch": 27,
+    "ce": 0.6926827010249554,
+    "f1": 0.5399403640929065,
+    "accuracy": 0.5459662288930581,
+    "positive_rate": 0.38555347091932457
+  },
+  "file_sha256": "f496cf033b0c1f62cee4c7053be93675280b2bb388addebe4ea56bbfcb6944d1",
+  "job": {
+    "name": "fixed-cls-p5",
+    "pooling": "cls",
+    "pre": 5,
+    "policy": "fixed",
+    "epochs": 30,
+    "patience": 0,
+    "selection": "last"
+  },
+  "seed": 100,
+  "samples": 256,
+  "initial_sha256": "a37cabf3d42db1ac31979f311b0b6ce30f77ba47e51d96b47b3a0f401d1133ec",
+  "source_sha256": "8f0b9297e086b009bee02e52cde70a8e886e054029d43dd63ad241690b557ff0"
+}

@@ -1,0 +1,18 @@
+RT-6 | main | samples=[256, 1024, 4096] seeds=[101, 102] | heads=6 hidden=384 | sampling=paired
+36 classifiers + 6 MLM trajectories
+SPT epochs [5] on one 200-epoch LR schedule per group
+  early-cls-p0            max_epochs=200 select=min_ce
+  early-mean-p0           max_epochs=200 select=min_ce
+  fixed-cls-p0            max_epochs= 30 select=last
+  fixed-mean-p0           max_epochs= 30 select=last
+  fixed-cls-p5            max_epochs= 30 select=last
+  fixed-mean-p5           max_epochs= 30 select=last
+RT-12 | main | samples=[256, 1024, 4096] seeds=[100, 101, 102] | heads=12 hidden=768 | sampling=paired
+54 classifiers + 9 MLM trajectories
+SPT epochs [5] on one 200-epoch LR schedule per group
+  early-cls-p0            max_epochs=200 select=min_ce
+  early-mean-p0           max_epochs=200 select=min_ce
+  fixed-cls-p0            max_epochs= 30 select=last
+  fixed-mean-p0           max_epochs= 30 select=last
+  fixed-cls-p5            max_epochs= 30 select=last
+  fixed-mean-p5           max_epochs= 30 select=last

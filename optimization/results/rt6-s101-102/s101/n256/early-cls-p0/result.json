@@ -1,0 +1,50 @@
+{
+  "epochs_run": 32,
+  "steps": 512,
+  "seconds": 20.49873105576262,
+  "peak_mib": 606.08154296875,
+  "selected": {
+    "epoch": 22,
+    "ce": 0.6750098393066292,
+    "f1": 0.5534459686254296,
+    "accuracy": 0.5562851782363978,
+    "positive_rate": 0.5797373358348968,
+    "confidence": 0.6046704170040744,
+    "ece10": 0.049422263274385154,
+    "brier": 0.24127917464550702
+  },
+  "last": {
+    "epoch": 32,
+    "ce": 1.0883741351945315,
+    "f1": 0.5647210910262795,
+    "accuracy": 0.5816135084427767,
+    "positive_rate": 0.3030018761726079,
+    "confidence": 0.8774932826524967,
+    "ece10": 0.29587977420972,
+    "brier": 0.3300797198970323
+  },
+  "min_ce": {
+    "epoch": 22,
+    "ce": 0.6750098393066292,
+    "f1": 0.5534459686254296,
+    "accuracy": 0.5562851782363978,
+    "positive_rate": 0.5797373358348968,
+    "confidence": 0.6046704170040744,
+    "ece10": 0.049422263274385154,
+    "brier": 0.24127917464550702
+  },
+  "file_sha256": "0aa4415391eccb6e5bda86bb78d5802d34bd2e5875834dfbb5f8f2adc79f3ecc",
+  "job": {
+    "name": "early-cls-p0",
+    "pooling": "cls",
+    "pre": 0,
+    "policy": "early",
+    "epochs": 200,
+    "patience": 10,
+    "selection": "min_ce"
+  },
+  "seed": 101,
+  "samples": 256,
+  "initial_sha256": "0c2395c70fd72c0acc28c633f8883347d0b0686fb0cf2efdaaf1ca62a7f59fed",
+  "source_sha256": "0c2395c70fd72c0acc28c633f8883347d0b0686fb0cf2efdaaf1ca62a7f59fed"
+}

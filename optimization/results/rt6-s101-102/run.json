@@ -1,0 +1,117 @@
+{
+  "dataset": "rt",
+  "suite": "main",
+  "smoke": false,
+  "sizes": [
+    256,
+    1024,
+    4096
+  ],
+  "seeds": [
+    101,
+    102
+  ],
+  "sampling": "paired",
+  "batch": 16,
+  "layers": 6,
+  "heads": 6,
+  "hidden": 384,
+  "ffn": 3072,
+  "precision": "fp32",
+  "lr": 1e-05,
+  "spt_lr": 5e-05,
+  "mask_rate": 0.15,
+  "spt_schedule": 200,
+  "milestones": [
+    5
+  ],
+  "jobs": [
+    {
+      "name": "early-cls-p0",
+      "pooling": "cls",
+      "pre": 0,
+      "policy": "early",
+      "epochs": 200,
+      "patience": 10,
+      "selection": "min_ce"
+    },
+    {
+      "name": "early-mean-p0",
+      "pooling": "mean",
+      "pre": 0,
+      "policy": "early",
+      "epochs": 200,
+      "patience": 10,
+      "selection": "min_ce"
+    },
+    {
+      "name": "fixed-cls-p0",
+      "pooling": "cls",
+      "pre": 0,
+      "policy": "fixed",
+      "epochs": 30,
+      "patience": 0,
+      "selection": "last"
+    },
+    {
+      "name": "fixed-mean-p0",
+      "pooling": "mean",
+      "pre": 0,
+      "policy": "fixed",
+      "epochs": 30,
+      "patience": 0,
+      "selection": "last"
+    },
+    {
+      "name": "fixed-cls-p5",
+      "pooling": "cls",
+      "pre": 5,
+      "policy": "fixed",
+      "epochs": 30,
+      "patience": 0,
+      "selection": "last"
+    },
+    {
+      "name": "fixed-mean-p5",
+      "pooling": "mean",
+      "pre": 5,
+      "policy": "fixed",
+      "epochs": 30,
+      "patience": 0,
+      "selection": "last"
+    }
+  ],
+  "train_id_sha256": {
+    "101": {
+      "256": "080df689cef2944e8074ea616d800518d7a4314fafafa36caeabaec3b8139392",
+      "1024": "af7e425eb141dd87aa05ff9953e530e8ba40c529f164377a6aa3b03dd082fa85",
+      "4096": "cdae0532dbccf3f1b21f8380843b9e1cc85ecc5f276fb3e447e163e8a758027e"
+    },
+    "102": {
+      "256": "3837a12a5b2f487f808700aed8d849fdc212e3612b63057c14356971fa525e4e",
+      "1024": "d0f6cdf729fa1a1d7d889458b631ae16246752538a63117bd9e3abda1f4f329d",
+      "4096": "52946f6b907073e7d9ee191690abe3746d94e1f1b4b1cd7397886f51a196e14f"
+    }
+  },
+  "files": {
+    "bert-base-uncased/tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "bert-base-uncased/config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+    "rt/train.parquet": "f899e3cb8124a12b7d82c30ba5cd35d27eb6575d1b10d65f731a60348454a959",
+    "rt/validation.parquet": "3ea894e394cd24413b781790683924a2598507d146da9b4ad0a2a01830c77b00"
+  },
+  "code": {
+    "model.py": "466304cc5515926a9bfc3d01c252a6b433194f8b720397e758e22e00ba01412d",
+    "protocol.py": "340733795bba3ca8dee56c60e1f6e4be03dc5d0f98c9cfb6d38accb7910bec69",
+    "worker.py": "6ea1e56f59872adf874061ca8e2efa28e302ab0251750757b20a97fb904e7652",
+    "run.py": "22f2de8457f4676feb32a9722c02be7d88f32e4651bb49b451e1b57ce8ce35fb",
+    "report.py": "71018ccf8cd45b2ba977a30921c14c4043d81f9b3d99de5374826c8d8e8bc957"
+  },
+  "versions": {
+    "torch": "2.7.0+cu126",
+    "transformers": "4.49.0",
+    "pyarrow": "25.0.1",
+    "cuda": "12.6",
+    "model": "NVIDIA A800 80GB PCIe"
+  },
+  "device": "cuda"
+}

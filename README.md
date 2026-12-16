@@ -1,5 +1,7 @@
 # Generative vs. Discriminative Classifiers · 电影评论分类复现
 
+**[三种子优化实验结果](optimization/results/)** · [精简交付版](optimization/results/精简交付版/) · [下载 ZIP](https://github.com/Junvate/generative-vs-discriminative-repro/raw/refs/heads/main/optimization/results/三种子优化实验精简交付版.zip)
+
 在 Rotten Tomatoes 和 IMDb 上比较 ENC、AR 和 AR-pseudo。模型从随机初始化开始训练，使用 6 层 6 头和 12 层 12 头两种规模，每种方法分别使用 256、1,024、4,096 条标注样本。主实验共 36 组，指标为官方测试集加权 F1。
 
 [论文](https://arxiv.org/abs/2506.12181v3) · [上游代码及固定版本](https://github.com/amazon-science/Generative-vs-Discriminative-Classifiers/tree/7ae2a97d3785fe26c39592638e075fe0a96fe758) · [结果总表](reports/复现结果总表.csv) · [核验报告](reports/复现核验报告.html) · [排名复查](aligned/ranking_review/review.md)

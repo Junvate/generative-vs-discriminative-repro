@@ -1,0 +1,50 @@
+{
+  "split": "validation",
+  "runs": [
+    {
+      "path": "runs/optimization/a800-main",
+      "layers": 6,
+      "seeds": [
+        100
+      ],
+      "samples": [
+        256,
+        1024,
+        4096
+      ],
+      "sampling": "legacy-100",
+      "smoke": false
+    },
+    {
+      "path": "runs/optimization/rt6-s101-102",
+      "layers": 6,
+      "seeds": [
+        101,
+        102
+      ],
+      "samples": [
+        256,
+        1024,
+        4096
+      ],
+      "sampling": "paired",
+      "smoke": false
+    },
+    {
+      "path": "runs/optimization/rt12-s100-102",
+      "layers": 12,
+      "seeds": [
+        100,
+        101,
+        102
+      ],
+      "samples": [
+        256,
+        1024,
+        4096
+      ],
+      "sampling": "paired",
+      "smoke": false
+    }
+  ]
+}
